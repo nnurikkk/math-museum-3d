@@ -1,0 +1,803 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MATH MUSEUM 3D | Виртуалды математика мұражайы</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.geogebra.org/apps/deployggb.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="header">
+        <a href="#home" class="logo">
+            <span class="logo-icon">π</span>
+            MATH MUSEUM <span>3D</span>
+        </a>
+
+        <nav class="navigation">
+            <a href="#home">Басты бет</a>
+            <a href="#halls">Көрме залдары</a>
+            <a href="#laboratory">3D зертхана</a>
+            <a href="#calculator">Калькулятор</a>
+            <a href="#platforms">3D платформалар</a>
+            <a href="#about">Жоба туралы</a>
+        </nav>
+
+        <button id="theme-toggle" class="theme-button">
+            ☀
+        </button>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    ИНТЕРАКТИВТІ БІЛІМ БЕРУ ПЛАТФОРМАСЫ
+                </div>
+
+                <h1>
+                    Математиканың
+                    <span>жаңа өлшемін</span>
+                    ашыңыз
+                </h1>
+
+                <p>
+                    Үш өлшемді математикалық әлемге саяхат жасаңыз.
+                    Геометриялық денелерді зерттеңіз, векторлармен
+                    жұмыс істеңіз және интеграл арқылы көлем есептеңіз.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#halls" class="btn primary-btn">
+                        Көрмені бастау →
+                    </a>
+
+                    <a href="#about" class="btn secondary-btn">
+                        Жоба туралы
+                    </a>
+                </div>
+
+                <div class="statistics">
+                    <div>
+                        <strong>04</strong>
+                        <span>Көрме залы</span>
+                    </div>
+
+                    <div>
+                        <strong>23</strong>
+                        <span>Экспонат жоспарланған</span>
+                    </div>
+
+                    <div>
+                        <strong>3D</strong>
+                        <span>Интерактивті модельдер</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+                <canvas id="hero-canvas"></canvas>
+                <span class="visual-label">
+                    INTERACTIVE 3D EXPERIENCE
+                </span>
+            </div>
+
+        </section>
+
+        <!-- Exhibition Halls -->
+        <section id="halls" class="halls-section">
+
+            <div class="section-heading">
+                <span class="eyebrow">ВИРТУАЛДЫ ЭКСКУРСИЯ</span>
+                <h2>Көрме залдары</h2>
+                <p>
+                    Математиканың төрт негізгі бағытын зерттеңіз.
+                </p>
+            </div>
+
+            <div class="halls-grid">
+
+                <article class="hall-card" data-hall="poly">
+
+                    <div class="hall-icon">◇</div>
+                    <span class="hall-number">01 / HALL</span>
+
+                    <h3>Көпжақтар</h3>
+
+                    <p>
+                        Платон денелері, куб, тетраэдр,
+                        октаэдр, додекаэдр және икосаэдр.
+                    </p>
+
+                    <button class="hall-button" data-open="poly">
+                        Залға кіру →
+                    </button>
+
+                </article>
+
+                <article class="hall-card" data-hall="rev">
+
+                    <div class="hall-icon">◉</div>
+                    <span class="hall-number">02 / HALL</span>
+
+                    <h3>Айналу денелері</h3>
+
+                    <p>
+                        Цилиндр, конус, шар және
+                        айналу денелерінің құрылымы.
+                    </p>
+
+                    <button class="hall-button" data-open="rev">
+                        Залға кіру →
+                    </button>
+
+                </article>
+
+                <article class="hall-card" data-hall="vec">
+
+                    <div class="hall-icon">↗</div>
+                    <span class="hall-number">03 / HALL</span>
+
+                    <h3>Векторлар</h3>
+
+                    <p>
+                        Кеңістіктегі координаталар,
+                        векторларды қосу және көбейту.
+                    </p>
+
+                    <button class="hall-button" data-open="vec">
+                        Залға кіру →
+                    </button>
+
+                </article>
+
+                <article class="hall-card" data-hall="int">
+
+                    <div class="hall-icon">∫</div>
+                    <span class="hall-number">04 / HALL</span>
+
+                    <h3>Интеграл және көлем</h3>
+
+                    <p>
+                        Анықталған интеграл арқылы
+                        геометриялық денелердің көлемін есептеу.
+                    </p>
+
+                    <button class="hall-button" data-open="int">
+                        Залға кіру →
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Interactive Laboratory -->
+        <section id="laboratory" class="laboratory-section">
+
+            <div class="section-heading">
+                <span class="eyebrow">INTERACTIVE LABORATORY</span>
+                <h2>3D зертхана</h2>
+                <p>
+                    Модельдерді айналдырып, математикалық
+                    қасиеттерін зерттеңіз.
+                </p>
+            </div>
+
+            <div class="laboratory-layout">
+
+                <!-- Exhibits -->
+                <aside class="exhibit-sidebar">
+
+                    <h3>Экспонаттар</h3>
+<div class="search-container">
+    <input
+        type="search"
+        id="exhibit-search"
+        placeholder="Экспонатты іздеу..."
+        aria-label="Экспонатты іздеу"
+    >
+</div>
+
+<div class="tour-controls">
+    <button id="auto-tour">
+        ▶ Автоматты экскурсия
+    </button>
+</div>
+                    <div id="exhibit-list"></div>
+
+                </aside>
+
+                <!-- 3D Model -->
+                <div class="model-container">
+
+                    <div class="model-header">
+                        <span>3D VIEWPORT</span>
+                        <h3 id="model-title">
+                            Экспонатты таңдаңыз
+                        </h3>
+                    </div>
+
+                    <canvas id="model-canvas"></canvas>
+
+                    <div class="model-controls">
+<button id="fullscreen-button">
+    ⛶ Толық экран
+</button>
+
+<button id="grid-button">
+    ▦ Тор
+</button>
+
+<button id="screenshot-button">
+    ↓ Суретті сақтау
+</button>
+                        <button id="rotate-button">
+                            ⟳ Айналдыру
+                        </button>
+
+                        <button id="zoom-in">
+                            +
+                        </button>
+
+                        <button id="zoom-out">
+                            −
+                        </button>
+
+                        <button id="reset-model">
+                            Қалпына келтіру
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Model Information -->
+                <aside class="information-panel">
+
+                    <h3 id="exhibit-title">
+                        Экспонат туралы
+                    </h3>
+
+                    <div id="exhibit-description">
+                        Зерттеу үшін көрме залын таңдаңыз.
+                    </div>
+
+                    <h4>Математикалық формула</h4>
+
+                    <div id="exhibit-formula"></div>
+
+                    <h4>Тарихи анықтама</h4>
+
+                    <div id="exhibit-history"></div>
+
+                    <h4>Интерактивті параметрлер</h4>
+
+                    <div id="exhibit-parameters"></div>
+
+                    <div class="task-container">
+
+                        <h4>Шағын тапсырма</h4>
+
+                        <p id="task-question"></p>
+
+                        <input
+                            type="text"
+                            id="task-answer"
+                            placeholder="Жауабыңызды енгізіңіз"
+                        >
+
+                        <button id="check-answer">
+                            Жауапты тексеру
+                        </button>
+
+                        <p id="task-feedback" aria-live="polite"></p>
+
+                    </div>
+
+                    <a
+                        href="https://www.geogebra.org/3d"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="geogebra-button"
+                    >
+                        GeoGebra 3D ашу ↗
+                    </a>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+<!-- ==================================
+     MATHEMATICAL CALCULATORS
+=================================== -->
+
+<section id="calculator" class="calculator-section">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">
+            MATHEMATICAL LABORATORY
+        </span>
+
+        <h2>Математикалық калькулятор</h2>
+
+        <p>
+            Формулаларды тәжірибе жүзінде қолданып,
+            математикалық есептеулерді орындаңыз.
+        </p>
+
+    </div>
+
+    <div class="calculator-tabs">
+
+        <button class="calc-tab active"
+                data-calc="poly">
+            ◇ Көпжақтар
+        </button>
+
+        <button class="calc-tab"
+                data-calc="revolution">
+            ◉ Айналу денелері
+        </button>
+
+        <button class="calc-tab"
+                data-calc="vector">
+            ↗ Векторлар
+        </button>
+
+        <button class="calc-tab"
+                data-calc="integral">
+            ∫ Интеграл
+        </button>
+
+    </div>
+
+    <div class="calculator-layout">
+
+        <div class="calculator-input-panel">
+
+            <span class="calc-small-label">
+                INPUT PARAMETERS
+            </span>
+
+            <h3 id="calc-title">
+                Көпжақтар калькуляторы
+            </h3>
+
+            <div id="calc-fields"></div>
+
+            <button id="calculate-button">
+                Есептеу →
+            </button>
+
+            <button id="calc-reset">
+                Қалпына келтіру
+            </button>
+
+        </div>
+
+        <div class="calculator-result-panel">
+
+            <span class="calc-small-label">
+                CALCULATION RESULTS
+            </span>
+
+            <h3>Есептеу нәтижесі</h3>
+
+            <div id="calc-visual"></div>
+
+            <div id="calc-result" aria-live="polite">
+
+                <p>
+                    Параметрлерді енгізіп,
+                    есептеу батырмасын басыңыз.
+                </p>
+
+            </div>
+
+            <div id="calc-explanation"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================
+     EXTERNAL 3D PLATFORMS
+=================================== -->
+
+<section id="platforms" class="platforms-section">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">
+            EXPLORE BEYOND LIMITS
+        </span>
+
+        <h2>Математикалық 3D платформалар</h2>
+
+        <p>
+            Заманауи технологиялар арқылы
+            математиканы жаңа деңгейде зерттеңіз.
+        </p>
+
+    </div>
+
+    <div class="platforms-grid">
+
+        <article class="platform-card">
+
+            <div class="platform-icon geo-icon">◎</div>
+
+            <span class="platform-label">
+                INTERACTIVE GEOMETRY
+            </span>
+
+            <h3>GeoGebra 3D</h3>
+
+            <p>
+                Геометриялық денелерді, векторларды
+                және математикалық беттерді зерттеңіз.
+            </p>
+
+            <a href="#geogebra-lab"
+               class="platform-button">
+                Зертхананы ашу →
+            </a>
+
+        </article>
+
+        <article class="platform-card">
+
+            <div class="platform-icon ar-icon">AR</div>
+
+            <span class="platform-label">
+                AUGMENTED REALITY
+            </span>
+
+            <h3>AR Experience</h3>
+
+            <p>
+                Телефон камерасы арқылы математикалық
+                модельдерді нақты кеңістікте көріңіз.
+            </p>
+
+            <a href="#ar-guide"
+               class="platform-button">
+                AR нұсқаулығы →
+            </a>
+
+        </article>
+
+        <article class="platform-card">
+
+            <div class="platform-icon tinkercad-icon">
+                ◇
+            </div>
+
+            <span class="platform-label">
+                3D DESIGN
+            </span>
+
+            <h3>Tinkercad</h3>
+
+            <p>
+                Арнайы жасалған үшөлшемді геометриялық
+                денелер коллекциясын зерттеп, олардың
+                математикалық формулаларымен танысыңыз.
+            </p>
+
+            <a href="https://www.tinkercad.com/things/iEOR2gdvzLY-math-museum-3d-geometric-collection?sharecode=5uOPS-eK__ukX3zaNo0sEjOFjDvnohuTlXSc9BVI6WM"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="platform-button">
+                3D коллекцияны ашу ↗
+            </a>
+
+        </article>
+
+        <article class="platform-card">
+
+            <div class="platform-icon genially-icon">
+                ✦
+            </div>
+
+            <span class="platform-label">
+                VIRTUAL EXHIBITION
+            </span>
+
+            <h3>Genially</h3>
+
+            <p>
+              Төрт интерактивті көрме залына саяхат жасап,
+               математикалық модельдерді зерттеңіз және
+               танымдық тапсырмаларды орындаңыз.
+            </p>
+
+            <a href="https://view.genially.com/6b1737925233e8871e3e464d"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="platform-button">
+             Виртуалды көрмені ашу ↗
+            </a>
+
+        </article>
+
+    </div>
+
+    <!-- GeoGebra Interactive Laboratory -->
+
+    <div id="geogebra-lab" class="geogebra-lab">
+
+        <span class="platform-label">
+            LIVE 3D LABORATORY
+        </span>
+
+        <h2>GeoGebra интерактивті зертханасы</h2>
+
+        <p>
+            Дайын математикалық модельді таңдаңыз
+            немесе өз фигураңызды құрастырыңыз.
+        </p>
+
+        <div class="ggb-controls">
+
+            <button data-ggb-model="cube">
+                Куб
+            </button>
+
+            <button data-ggb-model="tetra">
+                Тетраэдр
+            </button>
+
+            <button data-ggb-model="sphere">
+                Шар
+            </button>
+
+            <button data-ggb-model="cylinder">
+                Цилиндр
+            </button>
+
+            <button data-ggb-model="cone">
+                Конус
+            </button>
+
+            <button data-ggb-model="vectors">
+                Векторлар
+            </button>
+
+            <button data-ggb-model="integral">
+                Интеграл
+            </button>
+
+            <button data-ggb-model="clear">
+                Тазалау
+            </button>
+
+        </div>
+
+        <div id="ggb-status" aria-live="polite">
+            GeoGebra жүктелуде...
+        </div>
+
+        <div id="ggb-element"></div>
+
+        <div class="ggb-command">
+
+            <input type="text"
+                   id="ggb-command-input"
+                   placeholder="Мысалы: Sphere((0,0,0),3)"
+                   aria-label="GeoGebra командасы">
+
+            <button id="ggb-run-command">
+                Орындау →
+            </button>
+
+        </div>
+
+        <a href="https://www.geogebra.org/3d"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="platform-button">
+            GeoGebra толық нұсқасы ↗
+        </a>
+
+    </div>
+
+    <!-- AR Experience -->
+
+    <div id="ar-guide" class="ar-guide">
+
+        <span class="platform-label">
+            AUGMENTED REALITY EXPERIENCE
+        </span>
+
+        <h2>Математика нақты кеңістікте</h2>
+
+        <p>
+            3D модельдерді телефон камерасы арқылы
+            үстелдің немесе еденнің үстіне орналастырыңыз.
+        </p>
+
+        <div class="ar-steps">
+
+            <div class="ar-step">
+                <strong>01</strong>
+                <h3>Қосымшаны орнатыңыз</h3>
+                <p>GeoGebra 3D Calculator.</p>
+            </div>
+
+            <div class="ar-step">
+                <strong>02</strong>
+                <h3>Модель құрыңыз</h3>
+                <p>Куб, шар немесе басқа дене.</p>
+            </div>
+
+            <div class="ar-step">
+                <strong>03</strong>
+                <h3>AR режимін ашыңыз</h3>
+                <p>Құрылғы қолдаса, AR батырмасын басыңыз.</p>
+            </div>
+
+            <div class="ar-step">
+                <strong>04</strong>
+                <h3>Кеңістікте зерттеңіз</h3>
+                <p>Камераны тегіс бетке бағыттаңыз.</p>
+            </div>
+
+        </div>
+
+        <div class="ar-links">
+
+            <a href="https://play.google.com/store/search?q=GeoGebra%203D%20Calculator&amp;c=apps"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="platform-button">
+                Android — Google Play ↗
+            </a>
+
+            <a href="https://apps.apple.com/app/geogebra-3d-calculator/id1445871976"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="platform-button">
+                iPhone — App Store ↗
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- Progress -->
+        <section id="progress" class="progress-section">
+
+            <div class="section-heading">
+                <span class="eyebrow">YOUR ACHIEVEMENTS</span>
+                <h2>Сіздің жетістіктеріңіз</h2>
+            </div>
+
+            <div class="progress-card">
+
+                <h3>Мұражайды зерттеу барысы</h3>
+
+                <div class="progress-track">
+                    <div id="progress-bar"></div>
+                </div>
+
+                <p id="progress-text">
+                    0 тапсырма орындалды
+                </p>
+
+                <button id="certificate-button">
+                    Сертификат алу
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="tinkercad-section" id="tinkercad">
+    <div class="tinkercad-content">
+
+        <span class="tinkercad-label">
+            AUTODESK TINKERCAD
+        </span>
+
+        <h2>3D геометриялық көрме</h2>
+
+        <p>
+            Tinkercad платформасында арнайы жасалған
+            геометриялық денелер коллекциясын зерттеңіз.
+            Модельдерді айналдырып, олардың құрылымын
+            және көлем формулаларын қараңыз.
+        </p>
+
+        <div class="tinkercad-tags">
+            <span>Куб</span>
+            <span>Тетраэдр</span>
+            <span>Шар</span>
+            <span>Конус</span>
+            <span>Цилиндр</span>
+            <span>Тор</span>
+        </div>
+
+        <a class="tinkercad-link"
+           href="https://www.tinkercad.com/things/iEOR2gdvzLY-math-museum-3d-geometric-collection?sharecode=5uOPS-eK__ukX3zaNo0sEjOFjDvnohuTlXSc9BVI6WM"
+           target="_blank"
+           rel="noopener noreferrer">
+            3D көрмені ашу ↗
+        </a>
+
+    </div>
+</section>
+
+        <!-- About -->
+        <section id="about" class="about-section">
+
+            <div class="section-heading">
+                <span class="eyebrow">ABOUT PROJECT</span>
+                <h2>Жоба туралы</h2>
+            </div>
+
+            <p>
+                MATH MUSEUM 3D — математикалық ұғымдарды
+                интерактивті үш өлшемді модельдер арқылы
+                түсіндіруге арналған виртуалды мұражай.
+            </p>
+
+            <p>
+                Жобаның мақсаты — математиканы көрнекі,
+                қызықты және қолжетімді түрде үйрету.
+            </p>
+
+            <div class="technology-list">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>Canvas 3D</span>
+                <span>GeoGebra</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-logo">
+            π MATH MUSEUM 3D
+        </div>
+
+        <p>
+            Виртуалды математика мұражайы
+        </p>
+
+        <p>
+            © 2026 MATH MUSEUM 3D
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
